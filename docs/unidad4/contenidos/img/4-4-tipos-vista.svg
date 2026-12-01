@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 960 680" width="960" height="680" font-family="Roboto, Arial, sans-serif">
+  <rect x="0" y="0" width="960" height="680" rx="16" fill="#ffffff"/>
+  <text x="480" y="38" text-anchor="middle" font-size="22" font-weight="bold" fill="#333">Un mismo modelo, biblioteca.libro, visto de seis formas</text>
+
+  <!-- Vista de búsqueda -->
+  <rect x="30" y="58" width="900" height="74" rx="10" fill="#f3eef6" stroke="#714b67" stroke-width="1.5"/>
+  <text x="46" y="80" font-size="14" font-weight="bold" fill="#714b67">search · búsqueda</text>
+  <text x="46" y="98" font-size="12" fill="#555">No muestra registros:</text>
+  <text x="46" y="114" font-size="12" fill="#555">filtra y agrupa los de las demás.</text>
+  <rect x="250" y="76" width="660" height="38" rx="6" fill="#ffffff" stroke="#bbb"/>
+  <text x="266" y="100" font-size="14" fill="#888">⌕</text>
+  <rect x="290" y="84" width="118" height="22" rx="11" fill="#e3d7e0"/>
+  <text x="349" y="100" text-anchor="middle" font-size="13" fill="#333">Disponibles ✕</text>
+  <rect x="418" y="84" width="140" height="22" rx="11" fill="#e3d7e0"/>
+  <text x="488" y="100" text-anchor="middle" font-size="13" fill="#333">Agrupar: Autor ✕</text>
+  <text x="572" y="100" font-size="13" fill="#aaa">Buscar por título o autor…</text>
+
+  <g font-size="14" font-weight="bold" fill="#1e63b5">
+    <text x="30" y="166">list · lista</text>
+    <text x="340" y="166">form · formulario</text>
+    <text x="650" y="166">kanban · tarjetas</text>
+    <text x="30" y="436">calendar · calendario</text>
+    <text x="340" y="436">graph · gráfico</text>
+    <text x="650" y="436">pivot · tabla dinámica</text>
+  </g>
+  <g font-size="12" fill="#666">
+    <text x="30" y="184">muchos registros, un campo por columna</text>
+    <text x="340" y="184">un único registro para verlo y editarlo</text>
+    <text x="650" y="184">tarjetas agrupadas en columnas</text>
+    <text x="30" y="454">registros como eventos por fecha</text>
+    <text x="340" y="454">agregaciones en barras, líneas o sectores</text>
+    <text x="650" y="454">agregaciones en filas y columnas</text>
+  </g>
+
+  <!-- LIST -->
+  <g font-size="12" fill="#333">
+    <rect x="30" y="194" width="280" height="200" rx="8" fill="#fff" stroke="#bbb"/>
+    <rect x="30" y="194" width="280" height="28" rx="8" fill="#e8f0fb"/>
+    <rect x="30" y="210" width="280" height="12" fill="#e8f0fb"/>
+    <text x="42" y="213" font-weight="bold">Título</text><text x="170" y="213" font-weight="bold">Autor</text><text x="268" y="213" font-weight="bold">Págs.</text>
+    <line x1="30" y1="222" x2="310" y2="222" stroke="#ccc"/>
+    <text x="42" y="244">Don Quijote</text><text x="170" y="244">Cervantes</text><text x="298" y="244" text-anchor="end">1100</text>
+    <line x1="40" y1="254" x2="300" y2="254" stroke="#eee"/>
+    <text x="42" y="274">La Regenta</text><text x="170" y="274">Clarín</text><text x="298" y="274" text-anchor="end">720</text>
+    <line x1="40" y1="284" x2="300" y2="284" stroke="#eee"/>
+    <text x="42" y="304">Fortunata y Jacinta</text><text x="170" y="304">Pérez Galdós</text><text x="298" y="304" text-anchor="end">1050</text>
+    <line x1="40" y1="314" x2="300" y2="314" stroke="#eee"/>
+    <text x="42" y="334">Marianela</text><text x="170" y="334">Pérez Galdós</text><text x="298" y="334" text-anchor="end">250</text>
+    <line x1="40" y1="344" x2="300" y2="344" stroke="#eee"/>
+    <text x="42" y="364">Niebla</text><text x="170" y="364">Unamuno</text><text x="298" y="364" text-anchor="end">300</text>
+  </g>
+
+  <!-- FORM -->
+  <g font-size="12" fill="#333">
+    <rect x="340" y="194" width="280" height="200" rx="8" fill="#f2f2f2" stroke="#bbb"/>
+    <rect x="356" y="208" width="248" height="172" rx="4" fill="#fff" stroke="#ddd"/>
+    <text x="370" y="236" font-size="17" font-weight="bold">Don Quijote</text>
+    <text x="370" y="266" fill="#666">Autor</text><text x="450" y="266">Cervantes</text>
+    <line x1="450" y1="271" x2="590" y2="271" stroke="#ddd"/>
+    <text x="370" y="292" fill="#666">Páginas</text><text x="450" y="292">1100</text>
+    <line x1="450" y1="297" x2="590" y2="297" stroke="#ddd"/>
+    <text x="370" y="318" fill="#666">Publicado</text><text x="450" y="318">16/01/1605</text>
+    <line x1="450" y1="323" x2="590" y2="323" stroke="#ddd"/>
+    <rect x="370" y="338" width="64" height="24" rx="4" fill="#fff" stroke="#bbb"/>
+    <text x="402" y="354" text-anchor="middle">Resumen</text>
+    <line x1="434" y1="362" x2="590" y2="362" stroke="#bbb"/>
+  </g>
+
+  <!-- KANBAN -->
+  <g font-size="12" fill="#333">
+    <rect x="650" y="194" width="280" height="200" rx="8" fill="#f6f8fa" stroke="#bbb"/>
+    <text x="664" y="216" font-weight="bold">Nuevo</text>
+    <text x="756" y="216" font-weight="bold">Prestado</text>
+    <text x="848" y="216" font-weight="bold">De baja</text>
+    <rect x="660" y="226" width="84" height="52" rx="5" fill="#fff" stroke="#ccc"/>
+    <text x="668" y="246" font-weight="bold">Niebla</text><text x="668" y="264" fill="#666">Unamuno</text>
+    <rect x="660" y="286" width="84" height="52" rx="5" fill="#fff" stroke="#ccc"/>
+    <text x="668" y="306" font-weight="bold">Marianela</text><text x="668" y="324" fill="#666">Galdós</text>
+    <rect x="752" y="226" width="84" height="52" rx="5" fill="#fff" stroke="#ccc"/>
+    <text x="760" y="246" font-weight="bold">Don Quijote</text><text x="760" y="264" fill="#666">Cervantes</text>
+    <rect x="844" y="226" width="78" height="52" rx="5" fill="#fff" stroke="#ccc"/>
+    <text x="852" y="246" font-weight="bold">La Regenta</text><text x="852" y="264" fill="#666">Clarín</text>
+  </g>
+
+  <!-- CALENDAR -->
+  <g font-size="11" fill="#333">
+    <rect x="30" y="464" width="280" height="190" rx="8" fill="#fff" stroke="#bbb"/>
+    <g fill="#666" text-anchor="middle">
+      <text x="50" y="484">L</text><text x="90" y="484">M</text><text x="130" y="484">X</text><text x="170" y="484">J</text><text x="210" y="484">V</text><text x="250" y="484">S</text><text x="290" y="484">D</text>
+    </g>
+    <g stroke="#eee">
+      <line x1="30" y1="492" x2="310" y2="492"/><line x1="30" y1="532" x2="310" y2="532"/><line x1="30" y1="572" x2="310" y2="572"/><line x1="30" y1="612" x2="310" y2="612"/>
+      <line x1="70" y1="492" x2="70" y2="654"/><line x1="110" y1="492" x2="110" y2="654"/><line x1="150" y1="492" x2="150" y2="654"/><line x1="190" y1="492" x2="190" y2="654"/><line x1="230" y1="492" x2="230" y2="654"/><line x1="270" y1="492" x2="270" y2="654"/>
+    </g>
+    <rect x="73" y="510" width="114" height="16" rx="3" fill="#dbe7f8"/><text x="78" y="522">Préstamo: Niebla</text>
+    <rect x="153" y="550" width="74" height="16" rx="3" fill="#fde3c8"/><text x="158" y="562">La Regenta</text>
+    <rect x="33" y="590" width="154" height="16" rx="3" fill="#e6f4ea"/><text x="38" y="602">Préstamo: Don Quijote</text>
+  </g>
+
+  <!-- GRAPH -->
+  <g font-size="11" fill="#333">
+    <rect x="340" y="464" width="280" height="190" rx="8" fill="#fff" stroke="#bbb"/>
+    <line x1="370" y1="624" x2="600" y2="624" stroke="#999"/>
+    <line x1="370" y1="480" x2="370" y2="624" stroke="#999"/>
+    <line x1="370" y1="564" x2="600" y2="564" stroke="#eee"/>
+    <line x1="370" y1="504" x2="600" y2="504" stroke="#eee"/>
+    <rect x="386" y="564" width="36" height="60" fill="#1e63b5"/>
+    <rect x="440" y="564" width="36" height="60" fill="#1e63b5"/>
+    <rect x="494" y="504" width="36" height="120" fill="#1e63b5"/>
+    <rect x="548" y="564" width="36" height="60" fill="#1e63b5"/>
+    <text x="404" y="640" text-anchor="middle">Cervantes</text>
+    <text x="458" y="640" text-anchor="middle">Clarín</text>
+    <text x="512" y="640" text-anchor="middle">Galdós</text>
+    <text x="566" y="640" text-anchor="middle">Unamuno</text>
+    <text x="362" y="508" text-anchor="end">2</text><text x="362" y="568" text-anchor="end">1</text>
+    <text x="604" y="492" text-anchor="end" fill="#666">libros por autor</text>
+  </g>
+
+  <!-- PIVOT -->
+  <g font-size="12" fill="#333">
+    <rect x="650" y="464" width="280" height="190" rx="8" fill="#fff" stroke="#bbb"/>
+    <rect x="650" y="474" width="280" height="28" fill="#f6f8fa"/>
+    <text x="662" y="493" font-weight="bold">Autor</text><text x="800" y="493" font-weight="bold" text-anchor="end">Libros</text><text x="916" y="493" font-weight="bold" text-anchor="end">Páginas</text>
+    <text x="662" y="522">Cervantes</text><text x="800" y="522" text-anchor="end">1</text><text x="916" y="522" text-anchor="end">1100</text>
+    <text x="662" y="544">Clarín</text><text x="800" y="544" text-anchor="end">1</text><text x="916" y="544" text-anchor="end">720</text>
+    <text x="662" y="566">Pérez Galdós</text><text x="800" y="566" text-anchor="end">2</text><text x="916" y="566" text-anchor="end">1300</text>
+    <text x="662" y="588">Unamuno</text><text x="800" y="588" text-anchor="end">1</text><text x="916" y="588" text-anchor="end">300</text>
+    <line x1="660" y1="600" x2="920" y2="600" stroke="#999"/>
+    <text x="662" y="622" font-weight="bold">Total</text><text x="800" y="622" text-anchor="end" font-weight="bold">5</text><text x="916" y="622" text-anchor="end" font-weight="bold">3420</text>
+  </g>
+</svg>

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 960 580" width="960" height="580" font-family="Roboto, Arial, sans-serif">
+  <rect x="0" y="0" width="960" height="580" rx="16" fill="#ffffff"/>
+  <text x="480" y="38" text-anchor="middle" font-size="22" font-weight="bold" fill="#333">Dónde aparece cada construcción de Python en un módulo de Odoo</text>
+
+  <!-- Cabeceras -->
+  <g font-size="14" font-weight="bold" fill="#666">
+    <text x="150" y="72" text-anchor="middle">Construcción de Python</text>
+    <text x="300" y="72">Ejemplo en el módulo</text>
+    <text x="830" y="72" text-anchor="middle">Elemento de Odoo</text>
+  </g>
+
+  <defs>
+    <marker id="fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#999"/>
+    </marker>
+  </defs>
+
+  <!-- Filas: alto 64, inicio y=86 -->
+  <g font-size="15" fill="#333">
+    <!-- 1 -->
+    <rect x="30" y="86" width="240" height="52" rx="8" fill="#e8f0fb" stroke="#1e63b5" stroke-width="1.5"/>
+    <text x="150" y="117" text-anchor="middle">Diccionario</text>
+    <rect x="290" y="86" width="430" height="52" rx="8" fill="#f6f8fa" stroke="#ccc"/>
+    <text x="302" y="104" font-size="12" fill="#888">__manifest__.py</text>
+    <text x="302" y="127" font-family="Fira Code, DejaVu Sans Mono, monospace" font-size="14">{'name': 'Biblioteca', 'depends': ['base']}</text>
+    <line x1="722" y1="112" x2="738" y2="112" stroke="#999" stroke-width="1.5" marker-end="url(#fl)"/>
+    <rect x="740" y="86" width="190" height="52" rx="8" fill="#fff4e8" stroke="#e8710a" stroke-width="1.5"/>
+    <text x="835" y="117" text-anchor="middle">Manifiesto</text>
+
+    <!-- 2 -->
+    <rect x="30" y="150" width="240" height="52" rx="8" fill="#e8f0fb" stroke="#1e63b5" stroke-width="1.5"/>
+    <text x="150" y="181" text-anchor="middle">Paquete con __init__.py</text>
+    <rect x="290" y="150" width="430" height="52" rx="8" fill="#f6f8fa" stroke="#ccc"/>
+    <text x="302" y="168" font-size="12" fill="#888">__init__.py</text>
+    <text x="302" y="191" font-family="Fira Code, DejaVu Sans Mono, monospace" font-size="14">from . import models</text>
+    <line x1="722" y1="176" x2="738" y2="176" stroke="#999" stroke-width="1.5" marker-end="url(#fl)"/>
+    <rect x="740" y="150" width="190" height="52" rx="8" fill="#fff4e8" stroke="#e8710a" stroke-width="1.5"/>
+    <text x="835" y="172" text-anchor="middle">Carpeta del módulo</text>
+    <text x="835" y="191" text-anchor="middle" font-size="13">y carpeta models/</text>
+
+    <!-- 3 -->
+    <rect x="30" y="214" width="240" height="52" rx="8" fill="#e8f0fb" stroke="#1e63b5" stroke-width="1.5"/>
+    <text x="150" y="236" text-anchor="middle">Clase que hereda</text>
+    <text x="150" y="255" text-anchor="middle" font-size="13">de models.Model</text>
+    <rect x="290" y="214" width="430" height="52" rx="8" fill="#f6f8fa" stroke="#ccc"/>
+    <text x="302" y="232" font-size="12" fill="#888">models/libro.py</text>
+    <text x="302" y="255" font-family="Fira Code, DejaVu Sans Mono, monospace" font-size="14">class Libro(models.Model):</text>
+    <line x1="722" y1="240" x2="738" y2="240" stroke="#999" stroke-width="1.5" marker-end="url(#fl)"/>
+    <rect x="740" y="214" width="190" height="52" rx="8" fill="#fff4e8" stroke="#e8710a" stroke-width="1.5"/>
+    <text x="835" y="245" text-anchor="middle">Modelo</text>
+
+    <!-- 4 -->
+    <rect x="30" y="278" width="240" height="52" rx="8" fill="#e8f0fb" stroke="#1e63b5" stroke-width="1.5"/>
+    <text x="150" y="309" text-anchor="middle">Atributo de clase</text>
+    <rect x="290" y="278" width="430" height="52" rx="8" fill="#f6f8fa" stroke="#ccc"/>
+    <text x="302" y="296" font-size="12" fill="#888">models/libro.py</text>
+    <text x="302" y="319" font-family="Fira Code, DejaVu Sans Mono, monospace" font-size="14">name = fields.Char(string='Título')</text>
+    <line x1="722" y1="304" x2="738" y2="304" stroke="#999" stroke-width="1.5" marker-end="url(#fl)"/>
+    <rect x="740" y="278" width="190" height="52" rx="8" fill="#fff4e8" stroke="#e8710a" stroke-width="1.5"/>
+    <text x="835" y="309" text-anchor="middle">Campo del modelo</text>
+
+    <!-- 5 -->
+    <rect x="30" y="342" width="240" height="52" rx="8" fill="#e8f0fb" stroke="#1e63b5" stroke-width="1.5"/>
+    <text x="150" y="373" text-anchor="middle">Decorador</text>
+    <rect x="290" y="342" width="430" height="52" rx="8" fill="#f6f8fa" stroke="#ccc"/>
+    <text x="302" y="360" font-size="12" fill="#888">models/libro.py</text>
+    <text x="302" y="383" font-family="Fira Code, DejaVu Sans Mono, monospace" font-size="14">@api.depends('precio', 'descuento')</text>
+    <line x1="722" y1="368" x2="738" y2="368" stroke="#999" stroke-width="1.5" marker-end="url(#fl)"/>
+    <rect x="740" y="342" width="190" height="52" rx="8" fill="#fff4e8" stroke="#e8710a" stroke-width="1.5"/>
+    <text x="835" y="364" text-anchor="middle">Campo calculado</text>
+    <text x="835" y="383" text-anchor="middle" font-size="13">o restricción</text>
+
+    <!-- 6 -->
+    <rect x="30" y="406" width="240" height="52" rx="8" fill="#e8f0fb" stroke="#1e63b5" stroke-width="1.5"/>
+    <text x="150" y="437" text-anchor="middle">Lista de tuplas</text>
+    <rect x="290" y="406" width="430" height="52" rx="8" fill="#f6f8fa" stroke="#ccc"/>
+    <text x="302" y="424" font-size="12" fill="#888">búsqueda de registros</text>
+    <text x="302" y="447" font-family="Fira Code, DejaVu Sans Mono, monospace" font-size="13">[('disponible', '=', True), ('paginas', '&gt;', 300)]</text>
+    <line x1="722" y1="432" x2="738" y2="432" stroke="#999" stroke-width="1.5" marker-end="url(#fl)"/>
+    <rect x="740" y="406" width="190" height="52" rx="8" fill="#fff4e8" stroke="#e8710a" stroke-width="1.5"/>
+    <text x="835" y="437" text-anchor="middle">Dominio</text>
+
+    <!-- 7 -->
+    <rect x="30" y="470" width="240" height="52" rx="8" fill="#e8f0fb" stroke="#1e63b5" stroke-width="1.5"/>
+    <text x="150" y="501" text-anchor="middle">Excepción</text>
+    <rect x="290" y="470" width="430" height="52" rx="8" fill="#f6f8fa" stroke="#ccc"/>
+    <text x="302" y="488" font-size="12" fill="#888">models/libro.py</text>
+    <text x="302" y="511" font-family="Fira Code, DejaVu Sans Mono, monospace" font-size="14">raise ValidationError('Páginas no válidas')</text>
+    <line x1="722" y1="496" x2="738" y2="496" stroke="#999" stroke-width="1.5" marker-end="url(#fl)"/>
+    <rect x="740" y="470" width="190" height="52" rx="8" fill="#fff4e8" stroke="#e8710a" stroke-width="1.5"/>
+    <text x="835" y="492" text-anchor="middle">Mensaje de error</text>
+    <text x="835" y="511" text-anchor="middle" font-size="13">en la interfaz</text>
+  </g>
+
+  <text x="480" y="558" text-anchor="middle" font-size="13" fill="#666">Azul: lo que ya conoces de Python · Gris: cómo se escribe en un módulo · Naranja: qué representa en Odoo</text>
+</svg>

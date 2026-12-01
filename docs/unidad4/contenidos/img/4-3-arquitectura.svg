@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 960 560" width="960" height="560" font-family="Roboto, Arial, sans-serif">
+  <rect x="0" y="0" width="960" height="560" rx="16" fill="#ffffff"/>
+  <text x="480" y="38" text-anchor="middle" font-size="22" font-weight="bold" fill="#333">Las tres capas de Odoo y dónde encajan los módulos</text>
+
+  <defs>
+    <marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+    </marker>
+  </defs>
+
+  <!-- Etiquetas de capa -->
+  <g font-size="15" font-weight="bold" text-anchor="middle">
+    <text x="70" y="106" fill="#188038">Presentación</text>
+    <text x="70" y="250" fill="#1e63b5">Lógica</text>
+    <text x="70" y="440" fill="#e8710a">Datos</text>
+  </g>
+
+  <!-- Capa de presentación -->
+  <rect x="140" y="64" width="790" height="76" rx="10" fill="#e6f4ea" stroke="#188038" stroke-width="2"/>
+  <text x="535" y="96" text-anchor="middle" font-size="17" font-weight="bold" fill="#188038">Navegador · cliente web</text>
+  <text x="535" y="120" text-anchor="middle" font-size="14" fill="#333">HTML5 · JavaScript · CSS — se ejecuta en el equipo del usuario</text>
+
+  <!-- Flecha navegador-servidor -->
+  <line x1="535" y1="144" x2="535" y2="180" stroke="#555" stroke-width="2" marker-start="url(#fa)" marker-end="url(#fa)"/>
+  <text x="550" y="167" font-size="13" fill="#555">peticiones y datos</text>
+
+  <!-- Capa lógica -->
+  <rect x="140" y="184" width="790" height="170" rx="10" fill="#e8f0fb" stroke="#1e63b5" stroke-width="2"/>
+  <text x="560" y="212" text-anchor="middle" font-size="17" font-weight="bold" fill="#1e63b5">Servidor Odoo · lógica en Python</text>
+
+  <!-- addons_path -->
+  <rect x="160" y="226" width="380" height="114" rx="8" fill="#ffffff" stroke="#1e63b5" stroke-dasharray="5 4"/>
+  <text x="350" y="246" text-anchor="middle" font-size="14" font-weight="bold" fill="#333">addons_path: carpetas con módulos</text>
+  <g font-size="13" fill="#333">
+    <rect x="174" y="258" width="170" height="70" rx="6" fill="#f6f8fa" stroke="#bbb"/>
+    <text x="259" y="276" text-anchor="middle" fill="#666">carpeta 1</text>
+    <rect x="184" y="286" width="46" height="24" rx="4" fill="#dbe7f8"/><text x="207" y="303" text-anchor="middle">base</text>
+    <rect x="236" y="286" width="46" height="24" rx="4" fill="#dbe7f8"/><text x="259" y="303" text-anchor="middle">sale</text>
+    <rect x="288" y="286" width="46" height="24" rx="4" fill="#dbe7f8"/><text x="311" y="303" text-anchor="middle">crm</text>
+    <rect x="356" y="258" width="170" height="70" rx="6" fill="#f6f8fa" stroke="#bbb"/>
+    <text x="441" y="276" text-anchor="middle" fill="#666">carpeta 2</text>
+    <rect x="396" y="286" width="90" height="24" rx="4" fill="#fde3c8"/><text x="441" y="303" text-anchor="middle">biblioteca</text>
+  </g>
+
+  <line x1="544" y1="283" x2="606" y2="283" stroke="#555" stroke-width="2" marker-end="url(#fa)"/>
+  <text x="575" y="274" text-anchor="middle" font-size="12" fill="#555">carga</text>
+
+  <rect x="610" y="236" width="300" height="94" rx="8" fill="#ffffff" stroke="#1e63b5"/>
+  <text x="760" y="262" text-anchor="middle" font-size="15" font-weight="bold" fill="#333">Un único proceso Python</text>
+  <text x="760" y="286" text-anchor="middle" font-size="13" fill="#333">atiende varias bases de datos</text>
+  <text x="760" y="306" text-anchor="middle" font-size="13" fill="#333">con el código de los módulos</text>
+  <text x="760" y="322" text-anchor="middle" font-size="13" fill="#333">instalados en cada una</text>
+
+  <!-- Flechas servidor-BD -->
+  <line x1="400" y1="358" x2="400" y2="398" stroke="#555" stroke-width="2" marker-start="url(#fa)" marker-end="url(#fa)"/>
+  <line x1="700" y1="358" x2="700" y2="398" stroke="#555" stroke-width="2" marker-start="url(#fa)" marker-end="url(#fa)"/>
+
+  <!-- Capa de datos -->
+  <rect x="140" y="402" width="790" height="130" rx="10" fill="#fff4e8" stroke="#e8710a" stroke-width="2"/>
+  <text x="535" y="426" text-anchor="middle" font-size="17" font-weight="bold" fill="#e8710a">PostgreSQL</text>
+
+  <!-- BD A -->
+  <g>
+    <path d="M290,446 v54 a110,14 0 0 0 220,0 v-54" fill="#ffffff" stroke="#e8710a" stroke-width="1.5"/>
+    <ellipse cx="400" cy="446" rx="110" ry="14" fill="#fde3c8" stroke="#e8710a" stroke-width="1.5"/>
+    <text x="400" y="451" text-anchor="middle" font-size="14" font-weight="bold" fill="#333">Base de datos A</text>
+    <text x="400" y="482" text-anchor="middle" font-size="13" fill="#333">instalados: base, sale,</text>
+    <text x="400" y="500" text-anchor="middle" font-size="13" fill="#333">biblioteca</text>
+  </g>
+  <!-- BD B -->
+  <g>
+    <path d="M590,446 v54 a110,14 0 0 0 220,0 v-54" fill="#ffffff" stroke="#e8710a" stroke-width="1.5"/>
+    <ellipse cx="700" cy="446" rx="110" ry="14" fill="#fde3c8" stroke="#e8710a" stroke-width="1.5"/>
+    <text x="700" y="451" text-anchor="middle" font-size="14" font-weight="bold" fill="#333">Base de datos B</text>
+    <text x="700" y="482" text-anchor="middle" font-size="13" fill="#333">instalados: base, crm</text>
+  </g>
+</svg>

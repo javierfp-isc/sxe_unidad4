@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 960 560" width="960" height="560" font-family="Roboto, Arial, sans-serif">
+  <rect x="0" y="0" width="960" height="560" rx="16" fill="#ffffff"/>
+  <text x="480" y="38" text-anchor="middle" font-size="22" font-weight="bold" fill="#333">Tres mecanismos de herencia y lo que generan en la base de datos</text>
+
+  <defs>
+    <marker id="fh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
+    </marker>
+  </defs>
+
+  <!-- Paneles -->
+  <g>
+    <rect x="20" y="60" width="296" height="476" rx="12" fill="#f9fbfe" stroke="#1e63b5" stroke-width="1.5"/>
+    <rect x="332" y="60" width="296" height="476" rx="12" fill="#fffaf4" stroke="#e8710a" stroke-width="1.5"/>
+    <rect x="644" y="60" width="296" height="476" rx="12" fill="#f6fbf7" stroke="#188038" stroke-width="1.5"/>
+  </g>
+  <g font-size="17" font-weight="bold" text-anchor="middle">
+    <text x="168" y="90" fill="#1e63b5">Extensión</text>
+    <text x="480" y="90" fill="#e8710a">Herencia clásica</text>
+    <text x="792" y="90" fill="#188038">Delegación</text>
+  </g>
+  <g font-size="13" text-anchor="middle" fill="#555">
+    <text x="168" y="110">_inherit sin _name</text>
+    <text x="480" y="110">_inherit con _name</text>
+    <text x="792" y="110">_inherits</text>
+  </g>
+
+  <!-- Código -->
+  <g font-family="Fira Code, DejaVu Sans Mono, monospace" font-size="12" fill="#333">
+    <rect x="34" y="122" width="268" height="78" rx="6" fill="#ffffff" stroke="#ccc"/>
+    <text x="44" y="144">_inherit = 'res.users'</text>
+    <text x="44" y="170">carnet = fields.Char()</text>
+
+    <rect x="346" y="122" width="268" height="78" rx="6" fill="#ffffff" stroke="#ccc"/>
+    <text x="356" y="144">_name = 'biblioteca.revista'</text>
+    <text x="356" y="164">_inherit = </text>
+    <text x="356" y="182">    'biblioteca.documento'</text>
+
+    <rect x="658" y="122" width="268" height="78" rx="6" fill="#ffffff" stroke="#ccc"/>
+    <text x="668" y="140">_name = 'biblioteca.lector'</text>
+    <text x="668" y="158">_inherits = {</text>
+    <text x="668" y="176">  'biblioteca.pantalla':</text>
+    <text x="668" y="194">      'pantalla_id'}</text>
+  </g>
+
+  <!-- Extensión: una tabla ampliada -->
+  <g font-family="Fira Code, DejaVu Sans Mono, monospace" font-size="12" fill="#333">
+    <text x="168" y="236" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="13" font-weight="bold">res_users</text>
+    <rect x="58" y="246" width="220" height="26" fill="#1e63b5"/>
+    <text x="70" y="264" fill="#fff">id</text><text x="110" y="264" fill="#fff">login</text><text x="190" y="264" fill="#fff">carnet</text>
+    <rect x="58" y="272" width="220" height="26" fill="#fff"/>
+    <text x="70" y="290">2</text><text x="110" y="290">admin</text><text x="190" y="290">B-001</text>
+    <rect x="58" y="298" width="220" height="26" fill="#f6f8fa"/>
+    <text x="70" y="316">6</text><text x="110" y="316">ana</text><text x="190" y="316">B-002</text>
+    <rect x="182" y="246" width="96" height="78" fill="#dbe7f8" fill-opacity="0.55" stroke="#1e63b5" stroke-dasharray="4 3"/>
+    <rect x="58" y="246" width="220" height="78" fill="none" stroke="#1e63b5"/>
+  </g>
+  <g font-size="13" fill="#333" text-anchor="middle">
+    <text x="168" y="354">No nace ningún modelo nuevo:</text>
+    <text x="168" y="373">res.users gana el campo carnet</text>
+    <text x="168" y="392">y su tabla, la columna.</text>
+    <text x="168" y="430" font-weight="bold" fill="#1e63b5">1 modelo · 1 tabla ampliada</text>
+    <text x="168" y="470" fill="#555">El más usado para adaptar</text>
+    <text x="168" y="489" fill="#555">modelos de otros módulos.</text>
+  </g>
+
+  <!-- Clásica: dos tablas independientes -->
+  <g font-family="Fira Code, DejaVu Sans Mono, monospace" font-size="12" fill="#333">
+    <text x="480" y="236" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="13" font-weight="bold">biblioteca_documento</text>
+    <rect x="380" y="246" width="200" height="26" fill="#e8710a"/>
+    <text x="392" y="264" fill="#fff">id</text><text x="430" y="264" fill="#fff">name</text>
+    <rect x="380" y="272" width="200" height="26" fill="#fff"/>
+    <text x="392" y="290">1</text><text x="430" y="290">Manual de Python</text>
+    <rect x="380" y="246" width="200" height="52" fill="none" stroke="#e8710a"/>
+
+    <text x="480" y="332" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="13" font-weight="bold">biblioteca_revista</text>
+    <rect x="380" y="342" width="200" height="26" fill="#e8710a"/>
+    <text x="392" y="360" fill="#fff">id</text><text x="430" y="360" fill="#fff">name</text>
+    <rect x="380" y="368" width="200" height="26" fill="#fff"/>
+    <text x="392" y="386">1</text><text x="430" y="386">Investigación y C.</text>
+    <rect x="380" y="342" width="200" height="52" fill="none" stroke="#e8710a"/>
+  </g>
+  <text x="596" y="324" font-size="12" fill="#e8710a">copia</text>
+  <path d="M584,272 C612,290 612,340 584,358" fill="none" stroke="#e8710a" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#fh)"/>
+  <g font-size="13" fill="#333" text-anchor="middle">
+    <text x="480" y="430" font-weight="bold" fill="#e8710a">2 modelos · 2 tablas</text>
+    <text x="480" y="470" fill="#555">La revista copia la estructura</text>
+    <text x="480" y="489" fill="#555">del documento y la puede cambiar.</text>
+  </g>
+
+  <!-- Delegación: dos tablas enlazadas -->
+  <g font-family="Fira Code, DejaVu Sans Mono, monospace" font-size="12" fill="#333">
+    <text x="792" y="236" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="13" font-weight="bold">biblioteca_lector</text>
+    <rect x="672" y="246" width="240" height="26" fill="#188038"/>
+    <text x="682" y="264" fill="#fff">id</text><text x="712" y="264" fill="#fff">name</text><text x="822" y="264" fill="#fff">pantalla_id</text>
+    <rect x="672" y="272" width="240" height="26" fill="#fff"/>
+    <text x="682" y="290">1</text><text x="712" y="290">Lector A</text><text x="822" y="290" font-weight="bold">5</text>
+    <rect x="672" y="246" width="240" height="52" fill="none" stroke="#188038"/>
+
+    <text x="792" y="344" text-anchor="middle" font-family="Roboto, Arial, sans-serif" font-size="13" font-weight="bold">biblioteca_pantalla</text>
+    <rect x="712" y="354" width="160" height="26" fill="#188038"/>
+    <text x="724" y="372" fill="#fff">id</text><text x="770" y="372" fill="#fff">tamano</text>
+    <rect x="712" y="380" width="160" height="26" fill="#fff"/>
+    <text x="724" y="398" font-weight="bold">5</text><text x="770" y="398">6.8</text>
+    <rect x="712" y="354" width="160" height="52" fill="none" stroke="#188038"/>
+  </g>
+  <path d="M880,300 C904,318 906,356 878,367" fill="none" stroke="#188038" stroke-width="1.5" marker-end="url(#fh)"/>
+  <text x="864" y="326" text-anchor="end" font-size="12" fill="#188038">Many2one</text>
+  <g font-size="13" fill="#333" text-anchor="middle">
+    <text x="792" y="430" font-weight="bold" fill="#188038">2 modelos · 2 tablas enlazadas</text>
+    <text x="792" y="470" fill="#555">lector.tamano se lee y se guarda</text>
+    <text x="792" y="489" fill="#555">en la pantalla enlazada (6.8).</text>
+  </g>
+</svg>

@@ -1,0 +1,94 @@
+site_name: "Unidad 4 · Fundamentos del desarrollo en Odoo"
+site_description: "Documentación de Unidad 4 · Fundamentos del desarrollo en Odoo"
+site_author: Javier Fernández Peón
+
+# Plantilla para el repositorio de una unidad: el mkdocs.yml vive dentro de
+# docs/, así que la carpeta de documentación es esa misma (docs_dir: .).
+docs_dir: .
+
+theme:
+  name: material
+  language: es
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.expand
+    - navigation.path
+    - navigation.top
+    - navigation.instant
+    - search.highlight
+    - search.share
+    - search.suggest
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+  palette:
+    - scheme: default
+      primary: blue
+      accent: orange
+      toggle:
+        icon: material/weather-night
+        name: Cambiar a modo oscuro
+    - scheme: slate
+      primary: blue
+      accent: orange
+      toggle:
+        icon: material/weather-sunny
+        name: Cambiar a modo claro
+  font:
+    text: Roboto
+    code: Fira Code
+
+# El script publicar.py sustituye este nav por el generado desde los .md.
+nav:
+- Inicio: index.md
+- Contenidos:
+  - Unidad 4.1 · Introducción a Python: unidad4/contenidos/1-introduccion-python.md
+  - Unidad 4.2 · Elementos de Python para desarrollar módulos en Odoo: unidad4/contenidos/2-python-para-odoo.md
+  - Unidad 4.3 · Arquitectura de Odoo, ORM y modelos: unidad4/contenidos/3-orm-modelos-odoo.md
+  - 'Unidad 4.4 · Vistas en Odoo: concepto, tipos y tecnologías': unidad4/contenidos/4-vistas-odoo.md
+  - Unidad 4.5 · Menús y acciones en Odoo: unidad4/contenidos/5-menus-acciones-odoo.md
+  - 'Unidad 4.6 · Seguridad en Odoo: conceptos y ámbitos de aplicación': unidad4/contenidos/6-seguridad-odoo.md
+- Prácticas:
+  - 'Práctica: Odoo por dentro: exploración del entorno de desarrollo': unidad4/practicas/1-explorar-odoo-desarrollador.md
+
+plugins:
+  - search:
+      lang: es
+      separator: '[\s\-\.]'
+  - mermaid2
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - tables
+  - toc:
+      permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify {kwds: {case: lower}}
+  - attr_list
+  - fenced_code
+  - codehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:mermaid2.fence_mermaid_custom
+  - pymdownx.highlight:
+      use_pygments: true
+      linenums: true
+      linenums_style: pymdownx-inline
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:pymdownx.emoji.twemoji
+      emoji_generator: !!python/name:pymdownx.emoji.to_svg
+
+extra:
+  generator: false
+
+extra_css:
+  - stylesheets/extra.css
