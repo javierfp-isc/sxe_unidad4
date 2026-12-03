@@ -19,7 +19,7 @@ Toda la práctica gira en torno a una idea: Odoo es autocontenido. Casi todo lo 
 - Haber estudiado los apartados de la unidad sobre [arquitectura, ORM y modelos](../contenidos/3-orm-modelos-odoo.md), [vistas](../contenidos/4-vistas-odoo.md), [menús y acciones](../contenidos/5-menus-acciones-odoo.md) y [seguridad](../contenidos/6-seguridad-odoo.md).
 - Conocer los elementos de Python de los apartados [1](../contenidos/1-introduccion-python.md) y [2](../contenidos/2-python-para-odoo.md): clases, decoradores y módulos.
 - Manejo básico de Docker Compose (`up`, `ps`, `logs`, `exec`).
-- Docker Engine y Docker Compose instalados, y Visual Studio Code con la extensión **Python Debugger** (`ms-python.debugpy`), que se instala junto con la extensión de Python.
+- Docker Engine y Docker Compose instalados, y Visual Studio Code con la extensión **Python Debugger** (`ms-python.debugpy`), que permite conectarse a `debugpy`.
 - Las imágenes Docker de Odoo 19 y PostgreSQL 17 que indica `.env.example` y las fuentes OCB 19 en tu equipo, por defecto en `~/odoo/src/OCB`.
 
 ## Escenario
@@ -373,6 +373,8 @@ EOF
 
 ### Paso 12. Detén Odoo al crear un contacto
 
+Si aún no la tienes, instala en Visual Studio Code la extensión **Python Debugger** (`ms-python.debugpy`) desde la vista **Extensions** (`Ctrl+Shift+X`); sin ella no puede conectarse a `debugpy`.
+
 Selecciona **Odoo (odoo-dev-lab)** y pulsa `F5`. La vista **Call Stack** mostrará los hilos del servidor.
 
 Abre con **File > Open File** el archivo `~/odoo/src/OCB/odoo/addons/base/models/res_partner.py`. Busca `def create(self, vals_list)` dentro de la clase `ResPartner` y haz clic en el margen izquierdo de la primera línea del cuerpo del método para poner un punto de ruptura.
@@ -419,6 +421,9 @@ No edites la vista original: crea una vista heredada que la modifique. En **Sett
 | **View Type** | `Form` |
 | **Model** | `res.partner` |
 | **Inherited View** | `res.partner.form` |
+| **View inheritance mode** | `Extension View` |
+
+El modo `Extension View` hace que la vista heredada se aplique siempre sobre la original. Si la dejas como `Base view`, el cambio no se muestra en el formulario por defecto.
 
 En la arquitectura de la vista escribe este fragmento. La expresión XPath localiza el campo `website` de la vista original y `position="after"` inserta el campo nuevo a continuación:
 
