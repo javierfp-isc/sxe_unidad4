@@ -176,6 +176,33 @@ funcion = decorador(funcion)
 
 El primer bloque usa la sintaxis de decorador y el segundo hace lo mismo de forma explícita. Las expresiones del decorador se evalúan al definir la función.
 
+El siguiente ejemplo define un decorador sencillo, `registrar`, que muestra un aviso cada vez que se llama a la función decorada:
+
+```python
+def registrar(funcion):
+    def envoltorio(titulo):
+        print(f"Llamada a {funcion.__name__}()")
+        return funcion(titulo)
+    return envoltorio
+
+
+@registrar
+def prestar(titulo):
+    return f"Prestado: {titulo}"
+
+
+print(prestar('Manual de Python'))
+```
+
+`registrar` recibe la función `prestar` y devuelve otra función, `envoltorio`, que la sustituye. Al llamar a `prestar('Manual de Python')` se ejecuta en realidad `envoltorio`: primero muestra el aviso y después llama a la función original y devuelve su resultado. La salida es:
+
+```text
+Llamada a prestar()
+Prestado: Manual de Python
+```
+
+El código de `prestar` no cambia: el decorador añade comportamiento alrededor de la función sin modificarla.
+
 No necesitas escribir decoradores propios para desarrollar módulos, pero sí usar los que ofrece Odoo en `odoo.api`. Por ejemplo, `@api.depends` declara de qué campos depende un campo calculado:
 
 ```python
