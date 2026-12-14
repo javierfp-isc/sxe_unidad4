@@ -1,0 +1,12 @@
+# Configuración local
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+
+# IDE y sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

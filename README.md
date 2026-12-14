@@ -28,7 +28,8 @@ Este repositorio contiene lo necesario para cursar la unidad: los apuntes, las p
 
 | # | Práctica | Escenario |
 |---|---|---|
-| 1 | [Práctica: Odoo por dentro: exploración del entorno de desarrollo](docs/unidad4/practicas/1-explorar-odoo-desarrollador.md) | `laboratorios/odoo-dev-lab` |
+| 1 | [Práctica: Fundamentos de Python para el desarrollo en Odoo](docs/unidad4/practicas/1-fundamentos-python-odoo.md) | `laboratorios/python-lab` |
+| 2 | [Práctica: Odoo por dentro: exploración del entorno de desarrollo](docs/unidad4/practicas/2-explorar-odoo-desarrollador.md) | `laboratorios/odoo-dev-lab` |
 
 ## Requisitos
 
@@ -71,7 +72,8 @@ Cada carpeta de `laboratorios/` es un laboratorio de Docker Compose. Su `README.
 
 | Laboratorio | Descripción | Prácticas | Servicios |
 |---|---|---|---|
-| `laboratorios/odoo-dev-lab` | Odoo Dev Lab — Laboratorio de exploración de Odoo 19 | 1-explorar-odoo-desarrollador | `db`, `odoo` |
+| `laboratorios/odoo-dev-lab` | Odoo Dev Lab — Laboratorio de exploración de Odoo 19 | 2-explorar-odoo-desarrollador | `db`, `odoo` |
+| `laboratorios/python-lab` | Python Lab — Laboratorio de fundamentos de Python para Odoo | 1-fundamentos-python-odoo | `python` |
 
 Uso básico:
 

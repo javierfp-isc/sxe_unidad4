@@ -51,7 +51,8 @@ nav:
   - Unidad 4.5 · Menús y acciones en Odoo: unidad4/contenidos/5-menus-acciones-odoo.md
   - 'Unidad 4.6 · Seguridad en Odoo: conceptos y ámbitos de aplicación': unidad4/contenidos/6-seguridad-odoo.md
 - Prácticas:
-  - 'Práctica: Odoo por dentro: exploración del entorno de desarrollo': unidad4/practicas/1-explorar-odoo-desarrollador.md
+  - 'Práctica: Fundamentos de Python para el desarrollo en Odoo': unidad4/practicas/1-fundamentos-python-odoo.md
+  - 'Práctica: Odoo por dentro: exploración del entorno de desarrollo': unidad4/practicas/2-explorar-odoo-desarrollador.md
 
 plugins:
   - search:

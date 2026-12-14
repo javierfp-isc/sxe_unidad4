@@ -1,9 +1,7 @@
 // Generado por DOCS/scripts/publicar.py (clave `tutor` de repositorios.yml). No editar.
 window.TUTOR_CONFIG = {
-  "url": "",
   "modulo": "SXE",
   "unidad": 4,
-  "acceso": "",
   "copiar": true,
   "proveedor": "openrouter",
   "modelos": [

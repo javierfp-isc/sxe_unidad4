@@ -1,0 +1,32 @@
+# Laboratorio de fundamentos de Python para Odoo (unidad 4).
+#
+# Un solo servicio, `python`, con el intérprete de Python. El contenedor no
+# ejecuta ningún programa propio: se queda en espera y los ejercicios se lanzan
+# con `docker compose exec`.
+#
+#   - La carpeta del laboratorio se monta en /lab: lo que edites en tu equipo
+#     lo ve el contenedor al momento.
+#   - Las fuentes OCB 19 se montan en solo lectura en /opt/odoo/src/OCB, para
+#     leer código real de Odoo en el último apartado de la práctica.
+#
+# Uso (desde esta carpeta):
+#   docker compose up -d
+#   docker compose exec python python3 comprobar.py 1
+#
+# No publica ningún puerto y no necesita base de datos.
+
+services:
+  python:
+    image: ${PYTHON_IMAGE:-python:3.12-slim}
+    container_name: python-lab
+    hostname: python-lab
+    working_dir: /lab
+    # init atiende las señales de parada: `docker compose stop` termina al momento
+    init: true
+    environment:
+      # No crea carpetas __pycache__ (serían de root) en tu carpeta del laboratorio
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      - ./:/lab
+      - ${ODOO_SRC:-~/odoo/src/OCB}:/opt/odoo/src/OCB:ro
+    command: ["sleep", "infinity"]

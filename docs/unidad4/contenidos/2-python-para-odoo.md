@@ -45,6 +45,20 @@ print(manifiesto.get('version', '1.0'))
 
 Este diccionario tiene la misma forma que el archivo `__manifest__.py` de un módulo. La primera línea muestra `Biblioteca`; la segunda, `1.0`, porque la clave `version` no existe.
 
+Para recorrer un diccionario y obtener a la vez cada clave y su valor se usa el método `items()`. De forma parecida, `enumerate()` devuelve la posición y el elemento al recorrer una lista:
+
+```python
+for clave, valor in manifiesto.items():
+    print(clave, valor)
+
+for posicion, campo in enumerate(campos):
+    print(posicion, campo)
+```
+
+El primer bucle muestra cada clave del manifiesto con su valor, y el segundo, cada campo precedido de su posición, empezando en 0.
+
+En Odoo recibirás muchos datos como diccionarios. Por ejemplo, el método `create()` de un modelo recibe una **lista de diccionarios**, uno por cada registro que hay que crear: `[{'campo': valor, ...}, ...]`.
+
 Una **comprensión de lista** crea una lista a partir de otra en una sola expresión:
 
 ```python
@@ -53,6 +67,9 @@ largos = [p for p in paginas if p > 200]
 ```
 
 `largos` vale `[640, 300]`: contiene los elementos de `paginas` mayores que 200.
+
+!!! warning "Asignar no es copiar"
+    Una asignación como `otra = campos` no copia la lista: crea un segundo nombre para el mismo objeto. La documentación de Python advierte de que esto afecta a los objetos **mutables**, como las listas y los diccionarios: si se modifica el objeto a través de un nombre, el cambio se ve también desde el otro. Lo mismo ocurre al pasar una lista o un diccionario a una función: si la función lo modifica, quien la llamó ve el cambio. Cuando necesites trabajar sobre una copia, créala de forma explícita, con `list(campos)` o `dict(manifiesto)`. Con los tipos inmutables (números, cadenas y tuplas) este problema no existe.
 
 !!! example "Un dominio de Odoo es una lista de tuplas"
     En Odoo, los registros se buscan con un **dominio**: una lista cuyos elementos son tuplas de tres valores (campo, operador, valor). Por ejemplo, `[('disponible', '=', True), ('paginas', '>', 300)]` selecciona los libros disponibles de más de 300 páginas.
@@ -107,6 +124,9 @@ El código crea un objeto de la clase `Documento` y muestra `documento: Manual d
 - `__init__()` es un método especial que Python llama automáticamente al crear la instancia. Los argumentos de `Documento('Manual de Python')` se pasan a `__init__()`.
 - El primer parámetro de cada método, por convención `self`, es el propio objeto. Con `self.titulo` se accede a sus atributos.
 - `tipo` es un atributo de clase: lo comparten todas las instancias.
+
+!!! warning "Listas y diccionarios como atributos de clase"
+    Los atributos de instancia guardan los datos propios de cada objeto, y los de clase, lo que comparten todos. Si declaras una lista en el cuerpo de la clase (`etiquetas = []`), habrá una sola lista para todas las instancias, y lo que añada un objeto lo verán los demás. La documentación de Python usa este caso como ejemplo de error. Crea en `__init__()` las listas y diccionarios propios de cada objeto: `self.etiquetas = []`.
 
 La **herencia** permite definir una clase derivada a partir de una clase base, indicando la base entre paréntesis. La clase derivada recibe los atributos y métodos de la base y puede **sobrescribir** los que necesite. Con `super()` se llama al método de la clase base desde el método sobrescrito:
 
@@ -202,6 +222,21 @@ def comprobar_paginas(paginas):
         raise ValueError("El número de páginas debe ser mayor que cero")
 ```
 
+Puedes definir tus propias excepciones creando una clase que derive de `Exception`. Por convención, su nombre termina en `Error`, como el de las excepciones estándar:
+
+```python
+class PaginasError(Exception):
+    pass
+
+
+try:
+    raise PaginasError("El libro no tiene páginas")
+except PaginasError as error:
+    print(error)
+```
+
+Con `as error`, el bloque `except` recibe el objeto de la excepción y puede mostrar su mensaje, en este caso `El libro no tiene páginas`.
+
 En Odoo lanzarás excepciones para impedir operaciones no válidas. El framework define las suyas en `odoo.exceptions`, como `ValidationError` para las restricciones o `UserError` para avisar al usuario, y la interfaz las muestra como mensajes de error.
 
 ## Convenciones de estilo
@@ -237,4 +272,5 @@ La figura resume el apartado: cada construcción de Python que has visto, un eje
 - [Glosario de Python](https://docs.python.org/3/glossary.html): definición de decorador y otros términos.
 - [Sentencias compuestas](https://docs.python.org/3/reference/compound_stmts.html): sintaxis de funciones, clases y decoradores.
 - [PEP 8](https://peps.python.org/pep-0008/): guía de estilo de Python.
+- [API del ORM de Odoo 19](https://www.odoo.com/documentation/19.0/developer/reference/backend/orm.html): `create()` y la lista de diccionarios que recibe.
 - [Directrices de codificación de Odoo](https://www.odoo.com/documentation/19.0/contributing/development/coding_guidelines.html): convenciones de nombres y orden de los elementos de un modelo.

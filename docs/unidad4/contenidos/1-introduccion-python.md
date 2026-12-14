@@ -86,6 +86,19 @@ print(titulo[0])
 
 La primera llamada a `print()` muestra `Don Quijote tiene 1100 páginas` y la segunda, `D`, el primer carácter.
 
+Para saber de qué tipo es un valor se usa `type()`. Para convertirlo a otro tipo se usan las funciones con el nombre del tipo: `int()`, `float()` y `str()`. La conversión hace falta, por ejemplo, cuando un número llega como texto:
+
+```python
+cantidad = "3"
+print(type(cantidad))
+total = int(cantidad) * 2
+print("Total: " + str(total))
+```
+
+`type(cantidad)` muestra `<class 'str'>`. Sin `int()`, la expresión `cantidad * 2` no daría `6`, sino la cadena `'33'`, porque `*` repite las cadenas. Y para unir un número a un texto con `+` hay que convertirlo antes con `str()`: `"Total: " + 6` produce un error `TypeError`. Una cadena f evita esa conversión.
+
+Las cadenas tienen sus propios métodos, que se llaman con un punto: `titulo.upper()` la pasa a mayúsculas, `titulo.strip()` quita los espacios de los extremos y `titulo.replace("a", "o")` sustituye un texto por otro. Las cadenas son **inmutables**: estos métodos no cambian la cadena original, sino que devuelven una nueva. Por eso se pueden encadenar, como en `titulo.strip().lower()`.
+
 ## Control de flujo
 
 El control de flujo decide qué sentencias se ejecutan y cuántas veces. En Python los bloques se marcan con **dos puntos** al final de la línea que los abre y con **sangría** en las líneas que contienen. Por convención, la sangría es de cuatro espacios.
@@ -105,7 +118,10 @@ else:
     print("Libro largo")
 ```
 
-Con `paginas = 350` se cumple la segunda condición y se muestra `Libro de extensión media`. Las condiciones se combinan con `and`, `or` y `not`, y se comparan valores con `==`, `!=`, `<`, `<=`, `>` y `>=`.
+Con `paginas = 350` se cumple la segunda condición y se muestra `Libro de extensión media`. Las condiciones se combinan con `and`, `or` y `not`, y se comparan valores con `==`, `!=`, `<`, `<=`, `>` y `>=`. El operador `in` comprueba si un valor está dentro de una secuencia: `if "base" in dependencias:`.
+
+!!! tip "Valores verdaderos y falsos"
+    Una condición no tiene por qué ser una comparación: Python puede evaluar cualquier valor como verdadero o falso. Se consideran falsos `None` y `False`, el cero de cualquier tipo numérico (`0`, `0.0`) y las secuencias y colecciones vacías (`''`, `[]`, `()`, `{}`). Todo lo demás es verdadero. Por eso `if titulos:` se lee como «si la lista no está vacía» y `if not isbn:`, como «si no hay ISBN».
 
 ### Bucles con `for` y `while`
 
@@ -149,6 +165,30 @@ La primera línea del cuerpo es una cadena de documentación (*docstring*): desc
 
 Una función que no ejecuta ningún `return` devuelve `None`.
 
+Una función puede devolver **varios valores** separados por comas. Python los empaqueta en una tupla, y quien llama puede desempaquetarla en varias variables:
+
+```python
+def minimo_y_maximo(precios):
+    return min(precios), max(precios)
+
+
+barato, caro = minimo_y_maximo([12.5, 3.0, 40.0])
+```
+
+Tras la llamada, `barato` vale `3.0` y `caro`, `40.0`.
+
+Hay además dos formas especiales de parámetro. Un parámetro con un asterisco, como `*ids`, recoge en una tupla los argumentos posicionales que sobran. Uno con dos asteriscos, como `**opciones`, recoge en un diccionario los argumentos con nombre que no corresponden a ningún otro parámetro:
+
+```python
+def registrar(modelo, *ids, **opciones):
+    print(modelo, ids, opciones)
+
+
+registrar("res.partner", 1, 2, 3, activo=True)
+```
+
+La llamada muestra `res.partner (1, 2, 3) {'activo': True}`. En muchos programas verás estos parámetros con los nombres `*args` y `**kwargs`, pero lo que cuenta son los asteriscos. En una llamada, los asteriscos hacen lo contrario: `funcion(*lista)` reparte los elementos de una lista como argumentos posicionales y `funcion(**diccionario)` pasa cada pareja del diccionario como un argumento con nombre.
+
 !!! warning "Valores por defecto mutables"
     La documentación de Python advierte que el valor por defecto se evalúa una sola vez, al definir la función. Si es un objeto mutable, como una lista o un diccionario, se comparte entre todas las llamadas. Usa `None` como valor por defecto y crea el objeto dentro de la función.
 
@@ -160,5 +200,6 @@ Python también permite definir funciones pequeñas y anónimas con `lambda`, en
 - [Tutorial de Python: el intérprete](https://docs.python.org/3/tutorial/interpreter.html): modo interactivo y ejecución de scripts.
 - [Tutorial de Python: introducción informal](https://docs.python.org/3/tutorial/introduction.html): números, cadenas y listas.
 - [Tutorial de Python: control de flujo](https://docs.python.org/3/tutorial/controlflow.html): `if`, `for`, `range`, funciones y argumentos.
+- [Tipos integrados de Python](https://docs.python.org/3/builtins/stdtypes.html): valores que se consideran falsos y métodos de las cadenas.
 - [Instalación de Odoo desde el código fuente](https://www.odoo.com/documentation/19.0/administration/on_premise/source.html): versión de Python requerida.
 - [Arquitectura de Odoo](https://www.odoo.com/documentation/19.0/developer/tutorials/server_framework_101/01_architecture.html): capas de Odoo y papel de Python.

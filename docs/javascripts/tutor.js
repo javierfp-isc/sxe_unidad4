@@ -1,18 +1,14 @@
 /*
  * Tutor de consultas sobre la página (chat).
  *
- * La configuración la pone tutor-config.js (window.TUTOR_CONFIG = {url, modulo, unidad, acceso,
- * copiar, proveedor, modelos}); en el repositorio de una unidad lo genera publicar.py. Tres modos:
+ * La configuración la pone tutor-config.js (window.TUTOR_CONFIG = {modulo, unidad, copiar,
+ * proveedor, modelos}); en el repositorio de una unidad lo genera publicar.py a partir de la clave
+ * `tutor` de repositorios.yml, y en la vista previa global es DOCS/<modulo>/tutor-config.js. Modos:
  *
  *  - proveedor "openrouter": el navegador llama directamente a OpenRouter con la clave del propio
  *    alumno (guardada solo en su navegador) y el texto de la página como contexto. Usa los modelos
  *    de `modelos` (gratuitos, «:free»): si uno está saturado (429) o falla, prueba el siguiente.
- *  - url: pasarela de tutor-stack/ (ver su README); el navegador solo envía el identificador de
- *    la página y el texto lo lee la pasarela. Si no responde o la página no está activada, nada.
- *  - copiar: solo «Copiar consulta» para pegarla en otro asistente.
- *
- * La URL de la pasarela se puede cambiar desde la consola del navegador con
- * localStorage.setItem("tutor-url", "http://127.0.0.1:8790").
+ *  - sin proveedor y con copiar: solo «Copiar consulta» para pegarla en otro asistente.
  */
 (function () {
   "use strict";
@@ -27,7 +23,7 @@
     "google/gemma-4-31b-it:free"];
   var OR_PAUSA = 4000;                          // espera antes de reintentar toda la lista
 
-  // Mismas pautas que la pasarela (tutor-stack/app/prompt.py).
+  // Instrucciones de sistema del tutor; el texto de la página se añade después (contextoPagina).
   var INSTRUCCIONES =
     "Eres el tutor de un módulo de un ciclo formativo de grado superior de informática. Ayudas al " +
     "alumnado a resolver dudas sobre UNA página de los materiales del curso (apuntes o práctica), " +
@@ -61,15 +57,9 @@
 
   function config() {
     var c = window.TUTOR_CONFIG || {};
-    var url = c.url || "";
-    try {
-      url = localStorage.getItem("tutor-url") || url;
-    } catch (e) { /* almacenamiento no disponible */ }
     return {
-      url: url.replace(/\/+$/, ""),
       modulo: c.modulo || "",
       unidad: c.unidad || null,
-      acceso: c.acceso || "",
       copiar: !!c.copiar,
       proveedor: c.proveedor || "",
       modelos: (Array.isArray(c.modelos) && c.modelos.length ? c.modelos : OR_MODELOS).slice()
@@ -97,25 +87,6 @@
       return { modulo: cfg.modulo, unidad: unidad, tipo: partes[i], id: id };
     }
     return null;
-  }
-
-  function cabeceras(cfg, json) {
-    var h = {};
-    if (json) h["Content-Type"] = "application/json";
-    if (cfg.acceso) h["X-Tutor-Token"] = cfg.acceso;
-    return h;
-  }
-
-  function consultarPagina(cfg, p) {
-    if (!cfg.url) return Promise.resolve(null);
-    var q = "modulo=" + encodeURIComponent(p.modulo) + "&unidad=" + p.unidad +
-      "&tipo=" + p.tipo + "&id=" + encodeURIComponent(p.id);
-    var control = new AbortController();
-    var temporizador = setTimeout(function () { control.abort(); }, 3000);
-    return fetch(cfg.url + "/api/pagina?" + q, { headers: cabeceras(cfg), signal: control.signal })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .catch(function () { return null; })
-      .finally(function () { clearTimeout(temporizador); });
   }
 
   // ---- Markdown mínimo y seguro: se escapa todo y solo se interpretan código, negrita,
@@ -175,31 +146,6 @@
     } catch (e) { /* almacenamiento no disponible */ }
   }
 
-  // ---- Lectura del flujo text/event-stream de la pasarela.
-  function leerEventos(respuesta, alEvento) {
-    var lector = respuesta.body.getReader();
-    var decodificador = new TextDecoder();
-    var resto = "";
-    function bucle() {
-      return lector.read().then(function (r) {
-        if (r.done) return;
-        resto += decodificador.decode(r.value, { stream: true });
-        var bloques = resto.split("\n\n");
-        resto = bloques.pop();
-        bloques.forEach(function (b) {
-          var evento = "message", datos = "";
-          b.split("\n").forEach(function (l) {
-            if (l.indexOf("event: ") === 0) evento = l.slice(7);
-            else if (l.indexOf("data: ") === 0) datos += l.slice(6);
-          });
-          try { alEvento(evento, datos ? JSON.parse(datos) : {}); } catch (e) { /* bloque incompleto */ }
-        });
-        return bucle();
-      });
-    }
-    return bucle();
-  }
-
   // ---- OpenRouter directo (modo «openrouter»)
   function modelosElegidos(cfg) {
     var propio = leerLS(OR_MODELO);
@@ -238,7 +184,7 @@
       "\">\n" + articulo.innerText.trim() + "\n</pagina>";
   }
 
-  // Mismo criterio que tutor-stack/app/prompt.py: alternancia estricta y la pregunta al final.
+  // Historial con alternancia estricta alumno/tutor y la pregunta actual al final.
   function mensajesConsulta(previo, pregunta, fragmento) {
     var salida = [];
     previo.forEach(function (t) {
@@ -407,7 +353,7 @@
     entrada.rows = 2;
     entrada.placeholder = info ? "Escribe tu duda sobre esta página…" : "Escribe tu duda…";
     entrada.maxLength = (info && info.max_pregunta) || 2000;
-    // Sin pasarela (solo copiar), el botón principal copia la consulta para otro asistente.
+    // Sin proveedor (solo copiar), el botón principal copia la consulta para otro asistente.
     var enviar = el("button", "tutor-enviar", info ? "Enviar" : "Copiar consulta");
     enviar.type = "submit";
     formulario.appendChild(entrada);
@@ -544,34 +490,9 @@
         conversacion.scrollTop = conversacion.scrollHeight;
       }
 
-      var envio = directo
-        ? consultarOpenRouter(cfg, leerLS(OR_CLAVE), [{ role: "system", content: INSTRUCCIONES + "\n\n" +
-            contextoPagina(cfg, p, articulo) }].concat(mensajesConsulta(previo, pregunta, fragmento)), alTexto)
-            .then(function (res) { error = res.error || null; if (res.ajustes) mostrarAjustes(true); })
-        : consultarPasarela();
-
-      function consultarPasarela() {
-      return fetch(cfg.url + "/api/consulta", {
-        method: "POST",
-        headers: cabeceras(cfg, true),
-        body: JSON.stringify({
-          modulo: p.modulo, unidad: p.unidad, tipo: p.tipo, id: p.id,
-          pregunta: pregunta, fragmento: fragmento, historial: previo
-        })
-      }).then(function (r) {
-        if (!r.ok) {
-          return r.json().catch(function () { return {}; }).then(function (j) {
-            error = (j && j.detail) || "No se ha podido enviar la consulta (" + r.status + ").";
-          });
-        }
-        return leerEventos(r, function (evento, datos) {
-          if (evento === "texto") alTexto(datos.t);
-          else if (evento === "error") error = datos.mensaje || "Error al generar la respuesta.";
-        });
-      }).catch(function () {
-        error = "No se ha podido conectar con el tutor.";
-      });
-      }
+      var envio = consultarOpenRouter(cfg, leerLS(OR_CLAVE), [{ role: "system", content: INSTRUCCIONES + "\n\n" +
+          contextoPagina(cfg, p, articulo) }].concat(mensajesConsulta(previo, pregunta, fragmento)), alTexto)
+        .then(function (res) { error = res.error || null; if (res.ajustes) mostrarAjustes(true); });
 
       envio.then(function () {
         respuesta.classList.remove("tutor-msg--escribiendo");
@@ -684,16 +605,11 @@
     var p = paginaActual(cfg);
     var articulo = document.querySelector("article.md-content__inner");
     if (!p || !articulo) return;
-    var ruta = location.pathname;
     if (cfg.proveedor === "openrouter") {
       montar(cfg, p, { activo: true, titulo: tituloPagina(articulo), max_pregunta: 2000 }, articulo);
-      return;
+    } else if (cfg.copiar) {
+      montar(cfg, p, null, articulo);
     }
-    consultarPagina(cfg, p).then(function (info) {
-      if (location.pathname !== ruta || raiz) return;    // el alumno ya ha cambiado de página
-      if (info && info.activo) montar(cfg, p, info, articulo);
-      else if (cfg.copiar) montar(cfg, p, null, articulo);
-    });
   }
 
   // Material con navigation.instant no recarga la página: document$ avisa de cada cambio.

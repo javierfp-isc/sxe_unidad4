@@ -17,7 +17,7 @@ Toda la práctica gira en torno a una idea: Odoo es autocontenido. Casi todo lo 
 ## Requisitos previos
 
 - Haber estudiado los apartados de la unidad sobre [arquitectura, ORM y modelos](../contenidos/3-orm-modelos-odoo.md), [vistas](../contenidos/4-vistas-odoo.md), [menús y acciones](../contenidos/5-menus-acciones-odoo.md) y [seguridad](../contenidos/6-seguridad-odoo.md).
-- Conocer los elementos de Python de los apartados [1](../contenidos/1-introduccion-python.md) y [2](../contenidos/2-python-para-odoo.md): clases, decoradores y módulos.
+- Conocer los elementos de Python de los apartados [1](../contenidos/1-introduccion-python.md) y [2](../contenidos/2-python-para-odoo.md): clases, decoradores y módulos. Los practicas en [Fundamentos de Python para el desarrollo en Odoo](1-fundamentos-python-odoo.md).
 - Manejo básico de Docker Compose (`up`, `ps`, `logs`, `exec`).
 - Docker Engine y Docker Compose instalados, y Visual Studio Code con la extensión **Python Debugger** (`ms-python.debugpy`), que permite conectarse a `debugpy`.
 - Las imágenes Docker de Odoo 19 y PostgreSQL 17 que indica `.env.example` y las fuentes OCB 19 en tu equipo, por defecto en `~/odoo/src/OCB`.
