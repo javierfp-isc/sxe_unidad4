@@ -40,7 +40,8 @@ laboratorios/python-lab/
 │   ├── ej06_clases.py
 │   ├── ej07_herencia.py
 │   └── ej08_decoradores_excepciones.py
-└── pruebas/                # pruebas unittest que usa comprobar.py (no se modifican)
+├── pruebas/                # pruebas unittest que usa comprobar.py (no se modifican)
+└── soluciones/             # una solución por ejercicio, con el mismo nombre de archivo
 ```
 
 ## Puesta en marcha
@@ -64,6 +65,8 @@ Sin `.env` se usan los valores por defecto. Si las fuentes OCB 19 no están en `
 Resultados del comprobador: `OK` (correcto), `PENDIENTE` (la función aún lanza `NotImplementedError`), `FALLA` (resultado distinto del esperado; se muestra lo obtenido frente a lo esperado) y `ERROR` (excepción inesperada o archivo que no se puede cargar).
 
 Los ejercicios 7 y 8 importan funciones y clases de los anteriores: hazlos en orden.
+
+La carpeta `soluciones/` tiene una solución de cada ejercicio. Intenta resolverlo antes de mirarla y, cuando la consultes, compárala con tu versión: suele haber más de una forma correcta. Para probar una solución en el intérprete: `docker compose exec python python3 -i -m soluciones.ej03_listas`.
 
 ## Detener y limpiar
 

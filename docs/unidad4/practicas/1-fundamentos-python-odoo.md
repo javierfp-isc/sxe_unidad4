@@ -46,6 +46,7 @@ flowchart LR
 |---|---|
 | `ejercicios/` | Los ocho archivos que vas a completar, de `ej01_variables.py` a `ej08_decoradores_excepciones.py` |
 | `pruebas/` | Las pruebas automáticas de cada ejercicio, escritas con `unittest` |
+| `soluciones/` | Una solución de cada ejercicio. Consúltala después de intentarlo |
 | `comprobar.py` | El comprobador: ejecuta las pruebas y te dice qué funciones están bien |
 | `/opt/odoo/src/OCB` | Las fuentes de Odoo 19, en solo lectura, para el último apartado |
 
